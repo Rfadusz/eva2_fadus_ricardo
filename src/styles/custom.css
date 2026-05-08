@@ -1,0 +1,97 @@
+/* src/styles/custom.css */
+/* ─────────────────────────────────────────────────────────────
+   Variables CSS — paleta de colores institucional Cholchol
+   Permite cambiar colores en un solo lugar (mantenibilidad)
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --color-primario: #1a4b7a;       /* Azul institucional */
+  --color-secundario: #2d6a4f;     /* Verde Araucanía */
+  --color-acento: #f4a700;         /* Dorado/amarillo */
+  --color-texto: #212529;
+  --color-fondo: #f8f9fa;
+  --transicion-suave: 0.3s ease;
+}
+
+/* ─── Fuente principal ─── */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--color-texto);
+  scroll-behavior: smooth;
+}
+
+/* ─── Navbar: transición suave entre transparente y sólido ─── */
+.transition-navbar {
+  transition: background-color var(--transicion-suave),
+              box-shadow var(--transicion-suave);
+}
+
+.navbar-transparent {
+  background-color: rgba(13, 33, 55, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-scrolled {
+  background-color: var(--color-primario) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* ─── Navbar links hover ─── */
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: var(--color-acento) !important;
+  transition: color var(--transicion-suave);
+}
+
+/* ─── Hero: animación de entrada para el texto ─── */
+.hero-banner h1 {
+  animation: fadeInUp 0.8s ease both;
+}
+.hero-banner p.lead {
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+.hero-banner .btn {
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Tarjetas de servicio ─── */
+.transition-card {
+  cursor: pointer;
+}
+
+/* ─── Bootstrap override: color primario personalizado ─── */
+.btn-primary {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #143d64;
+  border-color: #143d64;
+}
+
+/* ─── Accesibilidad: outline visible al navegar con teclado ─── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ─── Responsividad extra: hero en pantallas pequeñas ─── */
+@media (max-width: 576px) {
+  .hero-banner h1 {
+    font-size: 2rem;
+  }
+}
